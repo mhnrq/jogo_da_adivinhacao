@@ -1,287 +1,72 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jogo da Adivinhação</title>
-  <style>
-    * { box-sizing: border-box; font-family: Arial, sans-serif; }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      background: #f9f9f9;
-      color: #333;
-    }
-
-    .container {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    .cartaz, .cartaoHistorico {
-      border-radius: 10px;
-      padding: 1rem;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 0.6rem;
-      max-width: 400px;
-      width: 100%;
-      transition: all 0.3s ease-in-out;
-    }
-
-    .cartaz span, .cartaoHistorico span {
-      background: white;
-      border-radius: 6px;
-      padding: 10px;
-      text-align: center;
-      box-shadow: 0 0 4px rgba(0,0,0,0.1);
-    }
-
-    .acoes {
-      display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    .acoes button {
-      padding: 1rem 2rem;
-      font-size: 1.4rem;
-      border: none;
-      color: white;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .sim { background-color: #4CAF50; }
-    .nao { background-color: #f44336; }
-
-    .grupos {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      width: 100%;
-      max-width: 600px;
-    }
-
-    .grupo {
-      flex: 1;
-      padding: 1rem;
-      background-color: #fff;
-      border-radius: 8px;
-      box-shadow: 0 0 5px rgba(0,0,0,0.1);
-      min-width: 200px;
-    }
-
-    .oculto { display: none; }
-
-    #novoJogo {
-      margin-top: 2rem;
-      padding: 1rem 2rem;
-      font-size: 1.2rem;
-      background: #2196f3;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    #feedbackSection {
-  margin-top: 2rem;
-  padding: 1rem;
-  background-color: #f5f5f5;   /* cinza bem clarinho, super clean */
-  border: 1px solid #ddd;       /* borda cinza neutra */
-  border-radius: 8px;
-  max-width: 500px;
-  width: 100%;
-}
-
-    #mensagemFeedback {
-      margin-top: 1rem;
-      font-weight: bold;
-    }
-
-    #resultadoFinal {
-      margin-top: 1.5rem;
-      font-size: 1.4rem;
-      text-align: center;
-    }
-
-    mark {
-      background: #ffff8d;
-      padding: 0 5px;
-      border-radius: 4px;
-    }
-
-    /* Novos estilos adicionados */
-    .cartaoHistorico {
-      transform: scale(0.85);
-      transform-origin: top left;
-      font-size: 0.8rem;
-      padding: 0.5rem;
-      gap: 0.3rem;
-      margin: -0.5rem;
-    }
-
-    .grupo > div {
-      max-height: 200px;
-      overflow-y: auto;
-      padding: 5px;
-    }
-
-    .cartaoHistorico span {
-      padding: 4px;
-      font-size: 0.7rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10172a">
+<title>Jogo da Adivinhação</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--surface:#151d32;--muted:#9ba8c4;--text:#f4f6ff;--accent:#9b8cff;--line:#29344e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:32px 18px;background:radial-gradient(ellipse at 50% -20%,#28335a 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,760px);margin:auto}
+header{text-align:center;margin-bottom:24px}
+.eyebrow{color:#b7abff;text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:.75rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:.45rem 0 .8rem}
+header p{color:var(--muted);max-width:560px;margin:auto}
+.panel{background:rgba(21,29,50,.94);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 50px #0004}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.step{font-weight:700}.counter{color:var(--muted);font-size:.9rem}
+progress{width:100%;height:8px;appearance:none;border:0;border-radius:9px;overflow:hidden;margin-bottom:24px}
+progress::-webkit-progress-bar{background:#29344e}progress::-webkit-progress-value{background:linear-gradient(90deg,#7e70ff,#b8aaff);border-radius:9px}progress::-moz-progress-bar{background:#9b8cff}
+.card{--card:#6576c5;background:color-mix(in srgb,var(--card) 19%,#151d32);border:1px solid color-mix(in srgb,var(--card) 55%,transparent);border-radius:16px;padding:16px}
+.cardhead{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:14px}.swatch{width:12px;height:12px;background:var(--card);border-radius:50%;box-shadow:0 0 15px var(--card)}
+.numbers{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.numbers span{display:grid;place-items:center;min-height:38px;background:#ffffff0a;border:1px solid #ffffff12;border-radius:8px;font-variant-numeric:tabular-nums}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+button{font:inherit;font-weight:750;color:var(--text);border:1px solid transparent;border-radius:12px;padding:13px 16px;cursor:pointer;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}button:focus-visible,input:focus-visible{outline:3px solid #c6bcff;outline-offset:3px}
+.yes{background:#166b55}.no{background:#8d3548}.primary{background:#6755d9}.secondary{background:#26324d;border-color:#3b4967}
+.actions button{font-size:1.05rem}.hint{color:var(--muted);font-size:.88rem;text-align:center;margin:12px 0 0}
+.result{text-align:center;padding:12px 0 4px}.result h2{font-size:1.55rem}.answer{display:inline-grid;place-items:center;width:96px;height:96px;background:#6b5bd1;border:5px solid #b7abff;border-radius:28px;font-size:3rem;font-weight:850;box-shadow:0 10px 35px #7866ff44}
+.result p{color:var(--muted)}
+.history{margin-top:22px}.history h2{font-size:1.05rem;margin:0 0 10px}.historygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.historyitem{border:1px solid var(--line);background:#ffffff05;border-radius:12px;padding:10px 12px}.historyitem strong{font-size:.88rem}.historyitem small{display:block;color:var(--muted);margin-top:2px}
+.feedback{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}.feedback label{display:block;font-weight:650;margin-bottom:8px}.inputrow{display:flex;gap:9px}.inputrow input{width:120px;min-width:0;background:#0b1020;color:var(--text);border:1px solid #42506d;border-radius:10px;padding:11px 12px;font:inherit}.feedback output{display:block;margin-top:10px;min-height:1.5em;color:#c7c0ff}
+[hidden]{display:none!important}
+@media(max-width:520px){body{padding:24px 12px}.numbers{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.numbers span{min-height:36px;font-size:.9rem}.historygrid{grid-template-columns:1fr}.actions{gap:9px}.actions button{padding:13px 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-
-  <h1 style="text-align: center;">Jogo da Adivinhação Numérica</h1>
-  <p style="text-align: center; max-width: 600px; margin: 0 auto 20px;">
-    Pense em um número de 1 a 127 e observe os sete cartões que vao aparecer abaixo.
-  </p>
-
-    <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">
-    Toque no botão verde se o número estiver no cartão, ou no botão vermelho se ele não estiver.
-    </p>
-
-  <div class="container">
-    <div id="cartazAtual" class="cartaz"></div>
-
-    <div class="acoes" id="botoesAcoes">
-      <button class="sim" onclick="responder(true)">✔</button>
-      <button class="nao" onclick="responder(false)">✖</button>
-    </div>
-
-    <div id="resultadoFinal" class="oculto"></div>
-
-    <button id="novoJogo" class="oculto" onclick="iniciarJogo()">Novo Jogo</button>
-
-    <div class="grupos">
-      <div class="grupo" id="grupoSim"><strong>Número estava:</strong><div id="sim"></div></div>
-      <div class="grupo" id="grupoNao"><strong>Número não estava:</strong><div id="nao"></div></div>
-    </div>
-
-    <div id="feedbackSection" class="oculto">
-      <p>Se você acha que houve um erro, digite o número que escolheu:</p>
-      <input type="number" min="1" max="127" id="feedbackInput">
-      <button onclick="verificarFeedback()">Verificar</button>
-      <div id="mensagemFeedback"></div>
-    </div>
-  </div>
-
-  <script>
-    const cartazes = [];
-    const nomesCartoes = ['Azul', 'Vermelho', 'Verde', 'Amarelo', 'Roxo', 'Laranja', 'Cinza']; 
-const coresCartoes = ['#bbdefb', '#ffcdd2', '#c8e6c9', '#fff9c4', '#e1bee7', '#ffe0b2', '#e0e0e0']; 
-
-    let numeroEscolhido = 0;
-    let respostas = [];
-    let indiceAtual = 0;
-
-function gerarCartazes() {
-  cartazes.length = 0;
-  for (let i = 0; i < 7; i++) { // Alterado de 6 para 7
-    let cartaz = [];
-    for (let j = 1; j <= 127; j++) { // Alterado de 59 para 127
-      if ((j >> i) & 1) cartaz.push(j);
-    }
-    cartazes.push(cartaz);
-  }
-}
-
-    function iniciarJogo() {
-      numeroEscolhido = 0;
-      respostas = [];
-      indiceAtual = 0;
-      document.getElementById('sim').innerHTML = '';
-      document.getElementById('nao').innerHTML = '';
-      document.getElementById('resultadoFinal').innerHTML = '';
-      document.getElementById('resultadoFinal').classList.add('oculto');
-      document.getElementById('feedbackSection').classList.add('oculto');
-      document.getElementById('novoJogo').classList.add('oculto');
-      document.getElementById('cartazAtual').classList.remove('oculto');
-      document.getElementById('botoesAcoes').classList.remove('oculto');
-      gerarCartazes();
-      mostrarCartaz();
-    }
-
-    function mostrarCartaz() {
-      if (indiceAtual >= cartazes.length) {
-        finalizarJogo();
-        return;
-      }
-      const div = document.getElementById('cartazAtual');
-      div.style.backgroundColor = coresCartoes[indiceAtual];
-      div.innerHTML = cartazes[indiceAtual].map(n => `<span>${n}</span>`).join('');
-    }
-
-    function responder(temNumero) {
-      respostas[indiceAtual] = temNumero;
-      const destinoId = temNumero ? 'sim' : 'nao';
-      const destino = document.getElementById(destinoId);
-      const corCartao = coresCartoes[indiceAtual];
-      const numeros = cartazes[indiceAtual];
-
-      const div = document.createElement('div');
-      div.className = 'cartaoHistorico';
-      div.style.backgroundColor = corCartao;
-      div.innerHTML = numeros.map(n => `<span>${n}</span>`).join('');
-
-      destino.appendChild(div);
-      indiceAtual++;
-      mostrarCartaz();
-    }
-
-    function finalizarJogo() {
-      for (let i = 0; i < respostas.length; i++) {
-        if (respostas[i]) numeroEscolhido += 1 << i;
-      }
-      
-      // Esconde o último cartão e os botões
-      document.getElementById('cartazAtual').classList.add('oculto');
-      document.getElementById('botoesAcoes').classList.add('oculto');
-      
-      // Mostra o resultado no lugar do cartão
-      const resultadoDiv = document.getElementById('resultadoFinal');
-      resultadoDiv.innerHTML = `<h2>O número que você escolheu é o <mark>${numeroEscolhido}</mark>!</h2>`;
-      resultadoDiv.classList.remove('oculto');
-      
-      // Mostra os botões de feedback e novo jogo
-      document.getElementById('novoJogo').classList.remove('oculto');
-      document.getElementById('feedbackSection').classList.remove('oculto');
-    }
-
-    function verificarFeedback() {
-      const numero = parseInt(document.getElementById('feedbackInput').value);
-      const msg = document.getElementById('mensagemFeedback');
-
-      if (isNaN(numero) || numero < 1 || numero > 127) {
-        msg.textContent = 'Por favor, digite um número válido entre 1 e 127.';
-        return;
-      }
-
-let cartoesEncontrados = [];
-for (let i = 0; i < 7; i++) {
-  if ((numero >> i) & 1) {
-    cartoesEncontrados.push(nomesCartoes[i]);
-  }
-}
-
-if (cartoesEncontrados.length > 0) {
-  msg.innerHTML = `O número ${numero} estava nos cartões: ${cartoesEncontrados.join(', ')}.`;
-} else {
-  msg.innerHTML = 'Esse número não apareceu em nenhum cartão.';
-}
-}
-
-    iniciarJogo();
-  </script>
+<main>
+<header><div class="eyebrow">Um truque de lógica</div><h1>Jogo da Adivinhação</h1><p>Pense em um número de <strong>1 a 127</strong>. Em cada cartão, responda se o seu número aparece. Vou tentar adivinhar!</p></header>
+<section class="panel" aria-label="Jogo">
+<div id="play">
+<div class="topline"><span class="step" id="step">Cartão 1</span><span class="counter" id="counter">1 de 7</span></div>
+<progress id="progress" max="7" value="1" aria-label="Progresso do jogo"></progress>
+<div class="card" id="currentCard"><div class="cardhead"><span class="swatch"></span><span id="cardName"></span></div><div class="numbers" id="numbers"></div></div>
+<div class="actions"><button class="yes" id="yes" type="button">✓ Sim, aparece</button><button class="no" id="no" type="button">✕ Não aparece</button></div>
+<p class="hint">Toque em “Sim” se encontrar seu número no cartão.</p>
+</div>
+<div class="result" id="result" hidden aria-live="polite"><div class="eyebrow">Seu número é</div><h2>Eu adivinhei?</h2><div class="answer" id="answer"></div><p id="resultCopy"></p><button class="primary" id="again" type="button">Jogar novamente</button></div>
+<div class="history" id="history" hidden><h2>Suas respostas</h2><div class="historygrid" id="historyGrid"></div></div>
+<div class="feedback" id="feedback" hidden><label for="checkNumber">Quer conferir? Digite o número que pensou:</label><div class="inputrow"><input id="checkNumber" type="number" min="1" max="127" inputmode="numeric" placeholder="1 a 127"><button class="secondary" id="check" type="button">Conferir</button></div><output id="feedbackMessage" aria-live="polite"></output></div>
+</section>
+</main>
+<script>
+const cards=Array.from({length:7},(_,bit)=>({value:1<<bit,numbers:Array.from({length:127},(_,i)=>i+1).filter(n=>n&(1<<bit))}));
+const names=['Azul','Coral','Verde','Dourado','Violeta','Laranja','Índigo'];
+const colors=['#70a9ff','#ff7d8d','#54d4a5','#ffd166','#ba91ff','#ffad66','#818cf8'];
+let index=0,total=0;
+const $=id=>document.getElementById(id);
+function renderCard(){const c=cards[index];$('step').textContent='Cartão '+(index+1);$('counter').textContent=(index+1)+' de 7';$('progress').value=index+1;$('cardName').textContent=names[index];$('currentCard').style.setProperty('--card',colors[index]);$('numbers').replaceChildren(...c.numbers.map(n=>{const s=document.createElement('span');s.textContent=n;return s}))}
+function answer(yes){if(yes)total+=cards[index].value;const item=document.createElement('div');item.className='historyitem';item.style.borderLeft='3px solid '+colors[index];const label=document.createElement('strong');label.textContent='Cartão '+(index+1)+' · '+names[index];const response=document.createElement('small');response.textContent=yes?'Seu número estava aqui':'Seu número não estava aqui';item.append(label,response);$('historyGrid').append(item);index++;if(index<cards.length){renderCard();return}finish()}
+function finish(){ $('play').hidden=true;$('result').hidden=false;$('history').hidden=false;$('feedback').hidden=false;$('answer').textContent=total;$('resultCopy').textContent=total===0?'Você respondeu “não” para todos os cartões. Nessa combinação, o número seria 0, que fica fora do intervalo de 1 a 127. Confira suas respostas abaixo.':'Se você respondeu aos cartões corretamente, acertei?';$('checkNumber').focus()}
+function newGame(){index=0;total=0;$('historyGrid').replaceChildren();$('feedbackMessage').textContent='';$('checkNumber').value='';$('play').hidden=false;$('result').hidden=true;$('history').hidden=true;$('feedback').hidden=true;renderCard()}
+$('yes').addEventListener('click',()=>answer(true));$('no').addEventListener('click',()=>answer(false));$('again').addEventListener('click',newGame);
+$('check').addEventListener('click',()=>{const value=Number($('checkNumber').value),out=$('feedbackMessage');if(!Number.isInteger(value)||value<1||value>127){out.textContent='Digite um número inteiro entre 1 e 127.';return}const expected=cards.reduce((sum,c)=>sum+((value&c.value)?c.value:0),0);out.textContent=expected===total?'As respostas combinam com o número '+value+'. Tudo certo!':'Pelas respostas dos cartões, eu calculei '+total+'. O número '+value+' deveria aparecer nos cartões indicados pela sua representação binária. Confira se alguma resposta foi marcada por engano.'});
+newGame();
+</script>
 </body>
 </html>
